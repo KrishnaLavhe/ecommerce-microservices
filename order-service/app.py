@@ -3,7 +3,7 @@ import requests
 
 app = Flask(__name__)
 
-INVENTORY_URL = "http://inventory-service:5001"
+INVENTORY_URL = os.environ.get("INVENTORY_URL", "https://ecommerce-microservices-dfv0.onrender.com")
 
 @app.route('/order', methods=['POST'])
 def place_order():
